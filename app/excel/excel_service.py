@@ -55,6 +55,10 @@ class ExcelService:
 
         lancamento = resultado[colunas].copy()
         lancamento = lancamento[lancamento["Qtd Utilizada"].notna()]
+        lancamento["Qtd Utilizada"] = pd.to_numeric(
+            lancamento["Qtd Utilizada"],
+            errors="coerce"
+        )
         lancamento = lancamento[lancamento["Qtd Utilizada"] > 0]
 
         return lancamento.sort_values(by=["Ordem NF"], kind="stable")
